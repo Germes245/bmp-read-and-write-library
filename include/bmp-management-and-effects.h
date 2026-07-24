@@ -17,7 +17,7 @@ typedef struct {
     uint16_t bfReserved2;    // Зарезервировано, всегда 0. Не используется.
     uint32_t bfOffBits;      // Смещение (в байтах от начала файла) до начала пиксельных данных.
                              // Именно это значение мы передаём в fseek, чтобы встать на пиксели.
-} BITMAPFILEHEADER;
+} bmae_BITMAPFILEHEADER;
 
 /*
  * BITMAPINFOHEADER — основной заголовок изображения (всегда 40 байт).
@@ -51,7 +51,7 @@ typedef struct {
                              // Критично для правильного чтения палитры и чтобы не «съехать» на пиксели.
     uint32_t biClrImportant;  // Сколько цветов «критически важны» (для совместимости со старыми системами).
                              // В учебных и практических задачах почти всегда игнорируется.
-} BITMAPINFOHEADER;
+} bmae_BITMAPINFOHEADER;
 
 /*
  * RGBQUAD — одна запись палитры (всегда 4 байта).
@@ -64,18 +64,7 @@ typedef struct {
     uint8_t rgbGreen;        // Интенсивность зелёного канала (0–255).
     uint8_t rgbRed;          // Интенсивность красного канала (0–255).
     uint8_t rgbReserved;     // Зарезервировано, обычно 0. Не несёт полезной информации.
-} RGBQUAD;
-
-typedef struct{
-    BITMAPFILEHEADER bmp_header;
-    BITMAPINFOHEADER picture_info;
-    uint8_t color_table[256];
-    
-} bmp_image;
+} bmae_RGBQUAD;
 
 #pragma pack(pop)
 
-/*
- * инвертирует цвет в BMP
-*/
-int color_invertor(char* src, char* dest);
