@@ -1,5 +1,6 @@
 #include <cstdint>
-#include <stdint.h>
+#include <stddef.h>
+#include <stdint.h> //bmae -- bmp-management-and-effects
 
 #pragma pack(push, 1)
 
@@ -59,12 +60,25 @@ typedef struct {
  * Каждая запись говорит, какой цвет соответствует этому индексу.
  */
 typedef struct {
+    uint8_t rgbRed;          // Интенсивность красного канала (0–255).
+    uint8_t rgbGreen;        // Интенсивность зелёного канала (0–255).
     uint8_t rgbBlue;         // Интенсивность синего канала (0–255).
                              // Важно: в палитре и в 24‑битном BMP порядок BGR, а не RGB.
-    uint8_t rgbGreen;        // Интенсивность зелёного канала (0–255).
-    uint8_t rgbRed;          // Интенсивность красного канала (0–255).
-    uint8_t rgbReserved;     // Зарезервировано, обычно 0. Не несёт полезной информации.
-} bmae_RGBQUAD;
+} bmae_RGBQUAD_8bit;
+
+/*
+ * в данной структуре строка пикселей пишется слева направо -->, а строчки располагаются сверху вниз
+*/
+typedef struct {
+    bmae_RGBQUAD_8bit *pixels;
+    uint32_t width;
+    uint32_t height;
+} decoded_RGB_8bit_image;
 
 #pragma pack(pop)
 
+/*
+ * декодирует изображение в структуру decoded_RGB_8bit_image
+*/
+decoded_RGB_8bit_image bmp_decode_image(uint8_t *bmp_image, uint32_t bytes);
+void bmp_code_image(decoded_RGB_8bit_image image, uint32_t biCompression, uint16_t biBitCount);
